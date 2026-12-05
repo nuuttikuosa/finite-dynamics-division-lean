@@ -14,7 +14,7 @@ project:
       github: nuuttikuosa
   license: Apache-2.0
 classification:
-  arxiv: [math.DS, cs.CC, cs.LO]
+  arxiv: [math.DS, cs.CC]
   msc2020: ['37B10', '68Q17', '03B35']
 sources:
   - title: Division of Explicit Finite Dynamical Systems Is NP-Complete
