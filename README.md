@@ -1,0 +1,64 @@
+# Quotient classes in the prime-square interval construction
+
+This Lean project records Lemma 6 of the revised manuscript *Division of
+Explicit Finite Dynamical Systems Is NP-Complete* by Nuutti Kuosa
+(`hexagon:2611.00886`, manuscript revision of 5 December 2026).
+
+Given distinct odd primes \(p_1,\ldots,p_D\), with \(D\ge1\), put
+\(A=C_4+\sum_j C_{p_j^2}\). A site chooses \(p_j\) or \(p_j^2\) in each
+coordinate. A face fixes a subset of those coordinates and leaves the rest
+free. For a face \(e\), the interval \([L_e,R_e]\) constrains the sum
+\(f_e(x)\) of the entries at the adjoining sites, with each entry weighted by
+the product of its labels in the free coordinates. At a full site the interval
+is \([0,\kappa_v]\). The interval endpoints are integers between zero and
+the corresponding weighted sum of the site capacities. Write \(d_e\) for
+the product of the fixed labels and \(U_e=R_e-L_e\). With an even number of
+free coordinates put \(z_e=f_e-L_e\), and with an odd number put \(z_e=R_e-f_e\).
+Then the construction uses
+
+\[
+Y(x)=\sum_e\bigl(z_e(x)C_{4d_e}+4(U_e-z_e(x))C_{d_e}\bigr),\qquad
+B=A Y(0).
+\]
+
+If some site has positive capacity and the intervals admit a rational feasible
+array, then \(B\) is the cycle sum of a nonempty permutation. The map
+\(x\mapsto Y(x)\) gives a bijection from feasible integral arrays to the
+isomorphism classes of all finite quotients of \(B\) by \(A\). The inverse
+reads the coefficient at the marked full-site length. For any state map
+whose synchronous product with \(A\) is isomorphic to \(B\), the map is
+conjugate to the realization of exactly one feasible integral array.
+
+## Checked declarations
+
+- `PalomarLemmaSix.quotient_bijection`
+- `PalomarLemmaSix.all_quotient_maps`
+
+`Challenge.lean` states the construction using only Lean and Mathlib. Its
+two `sorry` placeholders are the declarations targeted by Comparator.
+`Solution.lean` proves both declarations using the ported proof modules. The
+new `ProductQuotientClasses` definition uses the actual product isomorphism.
+In `Solution.lean`, `productQuotient_iff` identifies it with the original
+formalization's equation on permutation classes. `Axioms.lean` imports only
+the solution.
+
+## Reproduce the checks
+
+Use Linux with `elan` and `bubblewrap` and a host that permits the namespaces
+needed by `bubblewrap`. Lean 4.35.0 and the Mathlib revision are pinned in the
+project files. From the project root run
+
+```sh
+lake exe cache get
+lake build
+lake env lean Axioms.lean
+bash scripts/verify-comparator.sh
+```
+
+The script registers the toolchain's bundled NanoDa kernel alongside Lean.
+The `--con-ron` option also runs the bundled con-ron checker.
+
+The port reuses the audited square-interval proof. It separates the generic
+quotient facts from the reduction modules, so the package needs no SAT or
+complexity development. The dependency manifest retains the original Mathlib
+pin. The package is licensed under Apache-2.0.

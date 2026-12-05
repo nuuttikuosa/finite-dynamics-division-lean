@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Quotient classes in the prime-square interval construction
+  description: >-
+    Lemma 6 of the revised paper Division of Explicit Finite Dynamical Systems
+    Is NP-Complete constructs a target permutation from weighted interval
+    constraints. This project proves that feasible integral arrays correspond
+    bijectively to all quotient isomorphism classes for the construction.
+    It proves both the realization and recovery formulas and checks coverage
+    of quotients presented as arbitrary state maps.
+  authors:
+    - name: Nuutti Kuosa
+      github: nuuttikuosa
+  responsible_maintainers:
+    - name: Nuutti Kuosa
+      github: nuuttikuosa
+  license: Apache-2.0
+classification:
+  arxiv: [math.DS, cs.LO]
+  msc2020: ['37C25', '03B35']
+sources:
+  - title: Division of Explicit Finite Dynamical Systems Is NP-Complete
+    authors: [Nuutti Kuosa]
+    id: 'hexagon:2611.00886'
+    type: preprint
+    location: https://hexagonmath.org/2611.00886
+    relationship: formalizes
+    note: The source statement is Lemma 6 of the 2026-12-05 revised manuscript. See README.md for the precise mathematical statement used in this package.
+status:
+  scope: >-
+    This entry verifies Lemma 6 for any positive number of distinct odd prime
+    axes under the stated interval assumptions. It includes the nonempty
+    target, the exact integral realization of the signed target coefficients,
+    and the quotient bijection with both maps. The complexity theorems are
+    outside the scope of this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6 family via Codex]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Mathlib, Lake, Comparator, and source preparation on Windows with verification on the Tesla Linux server
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Windows workstation and Tesla Linux server
+        prompting_notes: Port the audited Lean proof, retain its assumptions and full quotient space, and check its public theorem statements independently.
+  spend_usd: not tracked
+  notes: Nuutti Kuosa directed the work and supplied the mathematical source. Codex prepared and checked the Lean modules with AI assistance.
+fidelity:
+  divergences: >-
+    A cycle multiplicity function gives a representative finite permutation.
+    Quotient classes are characterized by the existence of an isomorphism of
+    the actual synchronous product. A separate theorem quantifies over
+    arbitrary state types and maps and requires only the product isomorphism.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: The underlying realization was audited against the revised paper with AI assistance. This package has no independent human referee report.
+alignment:
+  namespace: PalomarLemmaSix
+  statements:
+    - source: Lemma 6 of the revised manuscript
+      lean: PalomarLemmaSix.quotient_bijection
+      module: Solution
+      status: proved
+      note: Includes nonemptiness, exact signed target coefficients, and the forward and inverse maps of the bijection.
+    - source: Lemma 6, scope of all quotient isomorphism classes
+      lean: PalomarLemmaSix.all_quotient_maps
+      module: Solution
+      status: proved
+      note: Each arbitrary state map giving the product isomorphism is conjugate to the realization of exactly one feasible integral array.
+acknowledgements: Lean 4 and Mathlib developers, and the developers of the Palomar Registry and Comparator.

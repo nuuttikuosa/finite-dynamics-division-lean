@@ -1,0 +1,24 @@
+PalomarLemmaSix.quotient_bijection {D : ℕ} {G : ExplicitDivision.SquareGrid D} (I : G.Intervals) (hD : 0 < D)
+  (hf : ∃ x, I.Feasible x) (hc : ∃ v, 0 < I.capacity v) :
+  Nonempty I.targetPerm.State ∧
+    ExplicitDivision.mapCoeffs (Nat.castRingHom ℚ) I.target =
+        ExplicitDivision.multiplyCycles G.divisor (I.Y fun x => 0) ∧
+      ∃ E,
+        (∀ (x : I.IntegralArrays),
+            ↑(E x) = (ExplicitDivision.FinitePermutation.ofCycles (I.realize ↑x)).classOf ∧
+              ExplicitDivision.mapCoeffs (Nat.castRingHom ℚ) (I.realize ↑x) = I.Y fun v => ↑(↑x v)) ∧
+          ∀ (C : PalomarLemmaSix.ProductQuotientClasses I.divisorPerm I.targetPerm) (X : ExplicitDivision.CycleSum ℕ),
+            X 0 = 0 →
+              ↑C = (ExplicitDivision.FinitePermutation.ofCycles X).classOf →
+                ∀ (v : ExplicitDivision.SquareGrid.Site D),
+                  ↑(E.symm C) v = X (G.period (true, ExplicitDivision.SquareGrid.siteFace v))
+'PalomarLemmaSix.quotient_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+PalomarLemmaSix.all_quotient_maps.{u_1} {D : ℕ} {G : ExplicitDivision.SquareGrid D} (I : G.Intervals) (hD : 0 < D)
+  (hf : ∃ x, I.Feasible x) {S : Type u_1} (f : S → S) (e : I.divisorPerm.State × S ≃ I.targetPerm.State)
+  (he : ∀ (p : I.divisorPerm.State × S), e (I.divisorPerm.next p.1, f p.2) = I.targetPerm.next (e p)) :
+  ∃! x, ∃ k, ∀ (s : S), k (f s) = (ExplicitDivision.FinitePermutation.ofCycles (I.realize ↑x)).next (k s)
+'PalomarLemmaSix.all_quotient_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitDivision.SquareGrid.Intervals.lemmaSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitDivision.SquareGrid.Intervals.unique_array_for_quotient_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
