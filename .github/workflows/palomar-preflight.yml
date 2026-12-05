@@ -1,0 +1,22 @@
+name: Palomar mechanical preflight (Lemma 6)
+run-name: Palomar preflight for 08789a1
+
+on:
+  push:
+    branches:
+      - palomar-lemma6-preflight
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c24b5f1d249c7ada417b13c4875b126a40b693eb
+    with:
+      repository: ${{ github.repository }}
+      commit: '08789a11385ddfcbe4250784874b6e70d4c4fcc3'
+      pipeline_commit: 'c24b5f1d249c7ada417b13c4875b126a40b693eb'
+      request_id: lemma6pre001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
