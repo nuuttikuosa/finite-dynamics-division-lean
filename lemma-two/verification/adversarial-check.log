@@ -1,0 +1,7 @@
+v18.17.0
+PASS one axis, one composite label equal to its axis | 2 quotient classes | 936 target states
+PASS nested and overlapping composite labels | 5 quotient classes | 32375 target states
+PASS two whole-axis labels with colliding projection lengths | 2 quotient classes | 136800 target states
+PASS two axes with zero-capacity positions | 1 quotient classes | 135850 target states
+PASS rational feasibility with no integral array | 0 quotient classes | 234 target states
+PASS excluded boundary D = 0 | 4 quotient classes, 2 integral arrays

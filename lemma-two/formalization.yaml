@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: The general interval realization lemma for permutation division
+  description: >-
+    Lemma 2 of the revised paper Division of Explicit Finite Dynamical Systems
+    Is NP-Complete constructs a finite permutation from weighted interval
+    constraints on a grid with coprime axis lengths. This project verifies
+    the exact signed target, the bijection with all quotient isomorphism
+    classes, and the target state-count identity and bound.
+  authors:
+    - name: Nuutti Kuosa
+      github: nuuttikuosa
+  responsible_maintainers:
+    - name: Nuutti Kuosa
+      github: nuuttikuosa
+  license: Apache-2.0
+classification:
+  arxiv: [math.DS, cs.LO]
+  msc2020: ['37C25', '03B35']
+sources:
+  - title: Division of Explicit Finite Dynamical Systems Is NP-Complete
+    authors: [Nuutti Kuosa]
+    id: 'hexagon:2611.00886'
+    type: preprint
+    location: https://hexagonmath.org/2611.00886
+    relationship: formalizes
+    note: The audited source is Lemma 2 in the 5 December 2026 follow-up manuscript. The README records the revised statement and the audit identifies the source snapshot.
+status:
+  scope: >-
+    The compared declarations prove all three parts of the general Lemma 2
+    and cover arbitrary quotient maps. The algebra allows one axis, a
+    composite guard and arbitrary divisor labels on each axis. A separate
+    Lean audit checks the identified prime-square specialization in Lemma 6.
+    The subsequent remark on assuming a nonnegative target directly and
+    the complexity results are outside the compared claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6 family via Codex]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Mathlib, Lake, Comparator, and independent Node.js tests
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Windows workstation and Tesla Linux server
+        prompting_notes: Match the manuscript hypotheses, audit all quotient classes, and check the prime-square specialization.
+  spend_usd: not tracked
+  notes: Nuutti Kuosa supplied the mathematical source and directed the formalization and audits. Codex prepared and checked the Lean modules with AI assistance.
+fidelity:
+  divergences: >-
+    A natural cycle histogram is realized as an actual permutation. The
+    quotient predicate uses isomorphism of synchronous products directly.
+    The separate arbitrary-map theorem also covers state types of any
+    universe subject to the given product isomorphism.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: The assumptions, quotient coverage and specialization were compared to the revised manuscript. The audit includes independent small checks and has no independent human referee report.
+alignment:
+  namespace: PalomarLemmaTwo
+  statements:
+    - source: Lemma 2(a), (b) and (c) of the revised manuscript
+      lean: PalomarLemmaTwo.interval_realization
+      module: Solution
+      status: proved
+      note: Includes signed target exactness, invariance for every rational array, both directions of the quotient bijection, and the state count.
+    - source: Lemma 2(b), completeness for arbitrary quotient maps
+      lean: PalomarLemmaTwo.all_quotient_maps
+      module: Solution
+      status: proved
+      note: Each state map giving the synchronous product isomorphism is conjugate to the realization of exactly one feasible integral array.
+acknowledgements: Lean 4 and Mathlib developers, and the developers of the Palomar Registry and Comparator.
