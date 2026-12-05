@@ -44,6 +44,24 @@ In `Solution.lean`, `productQuotient_iff` identifies it with the original
 formalization's equation on permutation classes. `Axioms.lean` imports only
 the solution.
 
+## Earlier Lean development
+
+The [source snapshot of the earlier prime-square formalization](https://github.com/nuuttikuosa/finite-dynamics-division-lean/blob/0b3bf1401bac44d60e0255ea9b2355921f8b66cb/provenance/prime-squares-lean-audit-20261205.zip)
+contains the Lean project as supplied for the 5 December 2026 audit, before
+the Palomar module port. `SOURCE-SHA256SUMS` inside the archive records its
+files. The present proof reuses its square-interval construction, recovery
+of quotient cycle coefficients, and passage to permutation classes, including
+the arbitrary-map coverage in `SquareScopeAudit.lean`.
+
+For the Palomar statement, `Challenge.lean` restates the definitions using
+Lean and Mathlib imports. The added `ProductQuotientClasses` interface
+expresses quotient membership through an isomorphism of actual synchronous
+products. In `Solution.lean`, `productQuotient_iff` connects this predicate
+to the earlier class equation and `quotientView` transports the bijection.
+The `verification/tested-sources.sha256` file records the earlier Tesla run
+and its original metadata. The Lean proof and Comparator configuration remain
+the files checked in that run.
+
 ## Reproduce the checks
 
 Use Linux with `elan` and `bubblewrap` and a host that permits the namespaces

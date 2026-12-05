@@ -22,10 +22,19 @@ sources:
   - title: Division of Explicit Finite Dynamical Systems Is NP-Complete
     authors: [Nuutti Kuosa]
     id: 'hexagon:2611.00886'
-    type: preprint
+    type: paper
     location: https://hexagonmath.org/2611.00886
     relationship: formalizes
     note: The source statement is Lemma 6 of the 2026-12-05 revised manuscript. See README.md for the precise mathematical statement used in this package.
+related_formalizations:
+  - id: https://github.com/nuuttikuosa/finite-dynamics-division-lean/blob/0b3bf1401bac44d60e0255ea9b2355921f8b66cb/provenance/prime-squares-lean-audit-20261205.zip
+    relationship: builds-on
+    note: >-
+      Snapshot of the earlier prime-square Lean development before the
+      Palomar module port. The interval construction, quotient recovery,
+      isomorphism classes and arbitrary-map coverage were reused. The
+      Palomar interface adds a self-contained Challenge and relates its
+      product-isomorphism predicate to the existing class equation.
 status:
   scope: >-
     This entry verifies Lemma 6 for any positive number of distinct odd prime
