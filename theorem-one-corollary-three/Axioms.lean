@@ -1,0 +1,18 @@
+module
+
+public import Solution
+
+#check PalomarDivisionCompleteness.theorem_one
+#print axioms PalomarDivisionCompleteness.theorem_one
+#check PalomarDivisionCompleteness.corollary_three
+#print axioms PalomarDivisionCompleteness.corollary_three
+#check PalomarDivisionCompleteness.restricted_reduction
+#print axioms PalomarDivisionCompleteness.restricted_reduction
+#check PalomarDivisionCompleteness.normalizedArrayQuotientEquiv_from_general
+#print axioms PalomarDivisionCompleteness.normalizedArrayQuotientEquiv_from_general
+#check ExplicitDivision.CoprimeGrid.Intervals.lemmaTwo
+#print axioms ExplicitDivision.CoprimeGrid.Intervals.lemmaTwo
+#check ExplicitDivision.TheoremOne.explicitDivisionProducer_cycle_restrictions
+#print axioms ExplicitDivision.TheoremOne.explicitDivisionProducer_cycle_restrictions
+#check ExplicitDivision.Counting.compiledPermutation_divides_double
+#print axioms ExplicitDivision.Counting.compiledPermutation_divides_double

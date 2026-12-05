@@ -1,0 +1,11 @@
+Tesla, 6 December 2026
+Command: bash scripts/verify-comparator.sh
+Exit status: 0
+
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+A separate run including --con-ron exhausted con-ron's internal fuel; see additional-conron.txt.

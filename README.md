@@ -1,6 +1,9 @@
 # Quotient classes in the prime-square interval construction
 
-The [general interval realization lemma (Lemma 2)](lemma-two/) is a separate Lean project in this repository. Both projects use the repository's Apache-2.0 licence.
+The [general interval realization lemma (Lemma 2)](lemma-two/) and
+[explicit division complexity (Theorem 1 and Corollary 3)](theorem-one-corollary-three/)
+are separate Lean projects in this repository. All three projects use the
+repository's Apache-2.0 licence.
 
 This Lean project records Lemma 6 of the revised manuscript *Division of
 Explicit Finite Dynamical Systems Is NP-Complete* by Nuutti Kuosa

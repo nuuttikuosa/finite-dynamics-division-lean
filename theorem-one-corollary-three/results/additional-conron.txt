@@ -1,0 +1,11 @@
+Additional check: bash scripts/verify-comparator.sh --con-ron
+Tesla, 6 December 2026
+Result: INCONCLUSIVE for con-ron; the command exited with status 1.
+
+con-ron: error: fuel exhausted: whnfCore [at theorem NPComplete.CookLevin.uniformEmitDispatchPoly_eval, fold position 18353] (--verified) t=28.583s
+con-ron kernel rejected the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+error: con-ron exited with 3
+Lean default kernel accepts the solution

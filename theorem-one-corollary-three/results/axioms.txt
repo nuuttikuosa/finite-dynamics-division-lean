@@ -1,0 +1,67 @@
+PalomarDivisionCompleteness.theorem_one :
+  NPComplete.CookLevin.NPComplete ExplicitDivision.TheoremOne.Instance.encode
+    ExplicitDivision.TheoremOne.Instance.language
+'PalomarDivisionCompleteness.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PalomarDivisionCompleteness.corollary_three :
+  ExplicitDivision.Counting.SharpPComplete ExplicitDivision.Counting.PermutationInstance.encode
+    PalomarDivisionCompleteness.countQuotients
+'PalomarDivisionCompleteness.corollary_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+PalomarDivisionCompleteness.restricted_reduction {α : Type} (enc : α → List Bool) (C : α → ℕ)
+  (h : ExplicitDivision.Counting.InSharpP enc C) :
+  ∃ r,
+    ∀ (x : α),
+      have p := r.map x;
+      ExplicitDivision.Section33.CycleRestrictions p.divisor.cycles p.target.cycles ∧
+        Nonempty
+          (PalomarDivisionCompleteness.ProductQuotientClasses p.divisor
+            (ExplicitDivision.Section33.sumPermutation p.target p.target))
+'PalomarDivisionCompleteness.restricted_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PalomarDivisionCompleteness.normalizedArrayQuotientEquiv_from_general {n : ℕ}
+  (F : List (ExplicitDivision.Section3.Triple n)) :
+  ExplicitDivision.Section3.normalizedArrayQuotientEquiv F =
+    (ExplicitDivision.Section3.standardIntervals F).asCoprime.arrayQuotientClassEquiv ⋯ ⋯
+'PalomarDivisionCompleteness.normalizedArrayQuotientEquiv_from_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExplicitDivision.CoprimeGrid.Intervals.lemmaTwo {D : ℕ} {G : ExplicitDivision.CoprimeGrid D} (I : G.Intervals)
+  (hD : 0 < D) (hf : ∃ x, I.Feasible x) (hc : ∃ v, 0 < I.capacity v) :
+  have E := I.arrayQuotientClassEquiv hD hf;
+  G.divisorPerm.cycles = G.divisor ∧
+    Nonempty I.targetPerm.State ∧
+      ExplicitDivision.mapCoeffs (Nat.castRingHom ℤ) I.targetPerm.cycles = I.signedTarget ∧
+        (∀ (x : G.Site → ℚ),
+            ExplicitDivision.multiplyCycles (G.divisorOver ℚ) (I.Y x) =
+              ExplicitDivision.mapCoeffs (Nat.castRingHom ℚ) I.targetPerm.cycles) ∧
+          (∀ (x : I.IntegralArrays),
+              ↑(E x) = (ExplicitDivision.FinitePermutation.ofCycles (I.realize ↑x)).classOf ∧
+                ExplicitDivision.mapCoeffs (Nat.castRingHom ℚ) (I.realize ↑x) = I.Y fun v => ↑(↑x v)) ∧
+            (∀
+                (C :
+                  { C //
+                    ExplicitDivision.FinitePermutation.classProduct G.divisorPerm.classOf C = I.targetPerm.classOf })
+                (v : G.Site),
+                ↑(E.symm C) v = ↑(ExplicitDivision.FinitePermutation.classEquiv ↑C) (G.period (true, G.siteFace v))) ∧
+              Nat.card I.targetPerm.State =
+                  Nat.card G.divisorPerm.State * G.marker * ∑ e, G.faceLength e * (I.upper e - I.lower e) ∧
+                Nat.card I.targetPerm.State ≤
+                  Nat.card G.divisorPerm.State * G.marker * 2 ^ D * ∑ v, G.faceLength (G.siteFace v) * I.capacity v
+'ExplicitDivision.CoprimeGrid.Intervals.lemmaTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitDivision.TheoremOne.explicitDivisionProducer_cycle_restrictions (f : NPComplete.SAT.ValidThreeCNF) :
+  ∃ a b,
+    NPComplete.RAMToTM.BitsFrom
+        (ExplicitDivision.TheoremOne.explicitDivisionProducer.eval (NPComplete.RAMToTM.bitInputStore f.encode))
+        ExplicitDivision.TheoremOne.outputBase
+        ((ExplicitDivision.Section33.writeCycles a).encode ++ (ExplicitDivision.Section33.writeCycles b).encode) ∧
+      ExplicitDivision.Section33.CycleRestrictions (ExplicitDivision.Section33.writeCycles_asPermutation a).cycles
+        (ExplicitDivision.Section33.writeCycles_asPermutation b).cycles
+'ExplicitDivision.TheoremOne.explicitDivisionProducer_cycle_restrictions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExplicitDivision.Counting.compiledPermutation_divides_double (f : NPComplete.SAT.ValidThreeCNF) :
+  Nonempty
+    (ExplicitDivision.Section3.QuotientClasses (ExplicitDivision.Counting.compiledPermutationInstance f).divisor
+      (ExplicitDivision.Section33.sumPermutation (ExplicitDivision.Counting.compiledPermutationInstance f).target
+        (ExplicitDivision.Counting.compiledPermutationInstance f).target))
+'ExplicitDivision.Counting.compiledPermutation_divides_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

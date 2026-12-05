@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: Complexity of explicit finite dynamical system division
+  description: >-
+    NP-completeness for explicit successor tables and parsimonious
+    sharp-P-completeness for counting quotient isomorphism classes of
+    permutations, with squarefree coprime divisor cycles, squarefree
+    target cycles and divisibility of the doubled target on hard instances.
+  authors:
+    - name: Nuutti Kuosa
+      github: nuuttikuosa
+  responsible_maintainers:
+    - name: Nuutti Kuosa
+      github: nuuttikuosa
+  license: Apache-2.0
+classification:
+  arxiv: [math.DS, cs.CC, cs.LO]
+  msc2020: ['37B10', '68Q17', '03B35']
+sources:
+  - title: Division of Explicit Finite Dynamical Systems Is NP-Complete
+    authors: [Nuutti Kuosa]
+    id: 'hexagon:2611.00886'
+    type: preprint
+    location: https://hexagonmath.org/2611.00886
+    relationship: formalizes
+    note: Compared with the revised manuscript dated 5 December 2026, SHA-256 41c97fc170ab8361f5cd77ee6275a9d5f9cd1241e363229d24142e81ede00b5a.
+status:
+  scope: >-
+    The three compared statements cover the general decision problem,
+    parsimonious counting completeness on permutation inputs, and a
+    single family of hard instances with all stated cycle restrictions
+    and A dividing B+B. They do not include the optimized state bound,
+    prime-square binary extension, or other corollaries.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6 family via Codex]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Mathlib, NPComplete, Lake and Comparator
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Windows workstation and Tesla Linux server
+        prompting_notes: Match the current theorem statements and explicitly check the restrictions and doubled target.
+  spend_usd: not tracked
+  notes: Nuutti Kuosa supplied the mathematical source and directed the formalization and audits; Codex prepared and checked the Lean modules with AI assistance.
+fidelity:
+  divergences: >-
+    The Boolean reduction obtains its array-to-quotient bijection from the
+    generalized coprime-axis interval lemma of the revised manuscript. Lean
+    does not claim to follow each sentence of the prose line by line.
+    Complexity is phrased using typed valid explicit encodings and polynomial
+    TM0 time. Quotient classes are represented by product isomorphisms.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: The scope and manuscript alignment were checked by the author and Codex; there is no independent human referee report.
+alignment:
+  namespace: PalomarDivisionCompleteness
+  statements:
+    - source: Theorem 1, unrestricted NP-completeness
+      lean: PalomarDivisionCompleteness.theorem_one
+      module: Solution
+      status: proved
+    - source: Corollary 3, parsimonious counting completeness
+      lean: PalomarDivisionCompleteness.corollary_three
+      module: Solution
+      status: proved
+    - source: Theorem 1 cycle restrictions and Corollary 3 doubled-target property
+      lean: PalomarDivisionCompleteness.restricted_reduction
+      module: Solution
+      status: proved
+acknowledgements: Lean 4, Mathlib, NPComplete, and Palomar Registry developers.
