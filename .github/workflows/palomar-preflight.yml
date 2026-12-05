@@ -1,0 +1,22 @@
+name: Palomar mechanical preflight (Lemma 2)
+run-name: Palomar preflight for 70a2a57
+
+on:
+  push:
+    branches:
+      - palomar-lemma2-preflight
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c24b5f1d249c7ada417b13c4875b126a40b693eb
+    with:
+      repository: nuuttikuosa/finite-dynamics-division-lean
+      commit: '70a2a578eaf37822a412b3bd18952ed37bf4f6e8'
+      pipeline_commit: 'c24b5f1d249c7ada417b13c4875b126a40b693eb'
+      request_id: lemma2pre001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"lemma-two","comparator_config_path":"lemma-two/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
