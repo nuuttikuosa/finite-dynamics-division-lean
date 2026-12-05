@@ -1,5 +1,5 @@
 name: Palomar mechanical preflight (Lemma 6)
-run-name: Palomar preflight for 08789a1
+run-name: Palomar preflight for fd36600
 
 on:
   push:
@@ -14,9 +14,9 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c24b5f1d249c7ada417b13c4875b126a40b693eb
     with:
       repository: ${{ github.repository }}
-      commit: '08789a11385ddfcbe4250784874b6e70d4c4fcc3'
+      commit: 'fd36600292ab9e2b6ee67f750f3e7ada1d984ece'
       pipeline_commit: 'c24b5f1d249c7ada417b13c4875b126a40b693eb'
-      request_id: lemma6pre001
+      request_id: lemma6pre002
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
