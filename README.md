@@ -5,6 +5,24 @@ The [general interval realization lemma (Lemma 2)](lemma-two/) and
 are separate Lean projects in this repository. All three projects use the
 repository's Apache-2.0 licence.
 
+## Registered entries and later local development
+
+| Paper scope | Palomar entry | Pinned source commit |
+| --- | --- | --- |
+| Lemma 2: general interval realization | [PALOMAR-2026-12-05-000097 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000097&version=1) | [`70a2a57`](https://github.com/nuuttikuosa/finite-dynamics-division-lean/tree/70a2a578eaf37822a412b3bd18952ed37bf4f6e8/lemma-two) |
+| Lemma 6: prime-square quotient bijection | [PALOMAR-2026-12-06-000001 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000001&version=1) | [`fd36600`](https://github.com/nuuttikuosa/finite-dynamics-division-lean/tree/fd36600292ab9e2b6ee67f750f3e7ada1d984ece) |
+| Theorem 1 and Corollary 3: explicit decision/counting completeness | [PALOMAR-2026-12-06-000040 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000040&version=1) | [`f9f3d4a`](https://github.com/nuuttikuosa/finite-dynamics-division-lean/tree/f9f3d4aef711324368ed9d3b5adf33873d458439/theorem-one-corollary-three) |
+
+The three registered records list NanoDa and con-ron verification for their
+pinned commits. See [registered scope and evidence](REGISTRY_STATUS.md) for
+the exact claims and the distinction from human peer review.
+
+The [6 December local binary snapshot](provenance/prime-square-binary-lean-20261206.zip)
+also preserves the later certificate/verifier and NP/#P-membership development.
+It is additional source material, not part of the three registered claims.
+
+## Root project's mathematical statement
+
 This Lean project records Lemma 6 of the revised manuscript *Division of
 Explicit Finite Dynamical Systems Is NP-Complete* by Nuutti Kuosa
 (`hexagon:2611.00886`, manuscript revision of 5 December 2026).

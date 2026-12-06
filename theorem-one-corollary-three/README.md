@@ -1,5 +1,11 @@
 # Explicit finite dynamical system division: decision and counting
 
+Registered as [PALOMAR-2026-12-06-000040 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000040&version=1) at source commit
+[`f9f3d4a`](https://github.com/nuuttikuosa/finite-dynamics-division-lean/tree/f9f3d4aef711324368ed9d3b5adf33873d458439/theorem-one-corollary-three).
+The record lists NanoDa and con-ron verification. See the repository's
+[scope and evidence summary](../REGISTRY_STATUS.md) for the exact coverage.
+
+
 This project formalizes Theorem 1 and Corollary 3 of Nuutti Kuosa,
 *Division of Explicit Finite Dynamical Systems Is NP-Complete*
 ([hexagon:2611.00886](https://hexagonmath.org/2611.00886)). The statements
@@ -61,9 +67,13 @@ of the checked solutions. The axiom audit allows only `propext`,
 4.3, the prime-square binary extension, and other corollaries are not
 included among these three compared claims.
 
-For an additional con-ron replay, run
-`bash scripts/verify-comparator.sh --con-ron`. In a Tesla test on 6 December
-2026, con-ron exhausted its internal reduction fuel while checking the
-upstream theorem `NPComplete.CookLevin.uniformEmitDispatchPoly_eval`.
-That run did not establish con-ron acceptance. The standard command above
-uses Lean and the independent NanoDa kernel; con-ron is an additional check.
+For an additional local con-ron replay, run
+`bash scripts/verify-comparator.sh --con-ron`. An earlier Tesla test on
+6 December 2026 exhausted con-ron's internal reduction fuel on the upstream
+theorem `NPComplete.CookLevin.uniformEmitDispatchPoly_eval`; that local run
+did not establish con-ron acceptance. The subsequent
+[registered verification](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000040&version=1)
+at commit `f9f3d4a` records both NanoDa and con-ron.
+This updates the status of the registered result without reclassifying the
+older local run. The registry records the exact tools and evidence; a new
+local replay remains a separate execution.

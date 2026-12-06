@@ -1,5 +1,11 @@
 # The general interval realization lemma for permutation division
 
+Registered as [PALOMAR-2026-12-05-000097 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000097&version=1) at source commit
+[`70a2a57`](https://github.com/nuuttikuosa/finite-dynamics-division-lean/tree/70a2a578eaf37822a412b3bd18952ed37bf4f6e8/lemma-two).
+The record lists NanoDa and con-ron verification. See the repository's
+[scope and evidence summary](../REGISTRY_STATUS.md) for the exact coverage.
+
+
 This Lean project records Lemma 2 of the revised manuscript *Division of
 Explicit Finite Dynamical Systems Is NP-Complete* by Nuutti Kuosa
 (`hexagon:2611.00886`, follow-up manuscript of 5 December 2026).
