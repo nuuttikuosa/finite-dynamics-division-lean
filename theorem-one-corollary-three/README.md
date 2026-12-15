@@ -8,12 +8,13 @@ The record lists NanoDa and con-ron verification. See the repository's
 
 This project formalizes Theorem 1 and Corollary 3 of Nuutti Kuosa,
 *Division of Explicit Finite Dynamical Systems Is NP-Complete*
-([hexagon:2611.00886](https://hexagonmath.org/2611.00886)). The statements
+([hexagon:2611.00886v2](https://hexagonmath.org/2611.00886v2)). The statements
 were compared with the revised manuscript dated 5 December 2026, whose
 `main.tex` has SHA-256
 `41c97fc170ab8361f5cd77ee6275a9d5f9cd1241e363229d24142e81ede00b5a`.
-That local manuscript is a revision, not a claim that an updated Hexagon
-version is already public.
+This hash identifies the comparison manuscript. The published v2 source
+has a different file hash and preserves the statements of Theorem 1 and
+Corollary 3. See [CITATION.cff](../CITATION.cff) for the paper citation.
 
 The definitions in the challenge spell out the machine model and the
 encoding; the solution proves the same statements via the machine-checked

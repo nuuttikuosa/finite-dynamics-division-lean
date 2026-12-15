@@ -8,7 +8,9 @@ The record lists NanoDa and con-ron verification. See the repository's
 
 This Lean project records Lemma 2 of the revised manuscript *Division of
 Explicit Finite Dynamical Systems Is NP-Complete* by Nuutti Kuosa
-(`hexagon:2611.00886`, follow-up manuscript of 5 December 2026).
+(manuscript revision of 5 December 2026). The published paper is
+[hexagon:2611.00886v2](https://hexagonmath.org/2611.00886v2).
+See [CITATION.cff](../CITATION.cff) for the paper citation.
 
 ## The result
 
